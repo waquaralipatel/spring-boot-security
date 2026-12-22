@@ -20,7 +20,12 @@ public class UsersController {
     }
 
     @PostMapping("register")
-    public Users register(@RequestBody Users users){
-        return userService.registerUser(users);
+    public Users register(@RequestBody Users user){
+        return userService.registerUser(user);
+    }
+
+    @PostMapping("/login")
+    public String login(@RequestBody Users user){
+        return userService.varify(user);
     }
 }
